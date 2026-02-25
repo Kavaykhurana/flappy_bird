@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Viewport setup locks zooming on mobile -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui"
+    />
+    <title>Flappy Bird Clone</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <!-- Internal resolution 432x768, scaled correctly by CSS -->
+      <canvas id="game-canvas" width="432" height="768"></canvas>
+
+      <!-- UI Overlays (DOM for menu text + buttons, easier to style + responsive) -->
+      <div id="hud" style="display: none">
+        <div id="hud-stats">
+          <span class="difficulty-badge" id="hud-difficulty">EASY</span>
+        </div>
+        <div id="hud-score">0</div>
+        <button id="pause-btn">⏸</button>
+      </div>
+
+      <div id="screen-menu" class="screen">
+        <h1>Flappy Clone</h1>
+        <div class="score-display">
+          Easy Best: <span id="menu-best-easy">0</span><br />
+          Med Best: <span id="menu-best-medium">0</span><br />
+          Hard Best: <span id="menu-best-hard">0</span>
+        </div>
+        <div class="button-group">
+          <button id="btn-easy">Easy</button>
+          <button id="btn-medium">Medium</button>
+          <button id="btn-hard">Hard</button>
+        </div>
+        <button id="btn-toggle-audio" style="margin-top: 30px">
+          Toggle Audio: ON
+        </button>
+      </div>
+
+      <div id="screen-pause" class="screen dim">
+        <h1>PAUSED</h1>
+        <button id="btn-resume">Resume</button>
+        <button id="btn-restart">Restart</button>
+        <button id="btn-quit">Quit to Menu</button>
+      </div>
+
+      <div id="screen-gameover" class="screen dim">
+        <h1>GAME OVER</h1>
+        <div class="score-display">
+          Score: <span id="go-score">0</span>
+          <div
+            id="go-new-best"
+            style="
+              color: #f1c40f;
+              display: none;
+              font-size: 1.2rem;
+              margin-top: 5px;
+            "
+          >
+            New Best!
+          </div>
+          <br />Best: <span id="go-best-score">0</span>
+        </div>
+        <button id="btn-go-restart">Play Again</button>
+        <button id="btn-go-menu">Menu</button>
+      </div>
+    </div>
+
+    <!-- ES Module initialization -->
+    <script type="module" src="src/Game.js"></script>
+  </body>
+</html>

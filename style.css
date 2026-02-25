@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  background-color: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Courier New", Courier, monospace;
+  touch-action: none; /* Prevent browser scrolling on swipe */
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 432px;
+  max-height: 768px; /* Targets internal ratio while scaling down */
+  aspect-ratio: 432 / 768;
+  background-color: #000;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+/* Fallback for aspect-ratio if not fully supported, 
+   though modern browsers support it well. 
+   Height will cap out at 100vh, width will adjust or vice versa depending on container flex */
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #70c5ce; /* Default sky blue behind canvas in case of clear */
+}
+
+/* UI Structure */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+  z-index: 10;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dim {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+h1 {
+  color: white;
+  font-size: 3rem;
+  text-shadow: 4px 4px 0 #000;
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+button {
+  background: #e67e22;
+  color: white;
+  border: 3px solid #fff;
+  border-radius: 8px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 5px 0 #d35400;
+  min-width: 200px;
+  min-height: 44px; /* Essential for mobile touch targets */
+  transition:
+    transform 0.05s,
+    box-shadow 0.05s;
+  outline: none;
+}
+
+button:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0 #d35400;
+}
+
+.score-display {
+  color: white;
+  font-size: 1.5rem;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #555;
+}
+
+#hud {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 5;
+  pointer-events: none; /* Let touches pass to canvas */
+}
+
+#hud-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.difficulty-badge {
+  background: #3498db;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border: 2px solid white;
+  box-shadow: 2px 2px 0 #000;
+  text-transform: uppercase;
+}
+
+#hud-score {
+  font-size: 3.5rem;
+  color: white;
+  text-shadow:
+    3px 3px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+  font-weight: bold;
+  transition: transform 0.1s ease-out;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#hud-score.bump {
+  transform: translateX(-50%) scale(1.3);
+}
+
+#pause-btn {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid #333;
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  box-shadow: 0 4px 0 #333;
+  color: #333;
+}
+
+#pause-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #333;
+}
